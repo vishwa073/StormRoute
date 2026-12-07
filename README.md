@@ -4,9 +4,12 @@ StormRoute is a full-stack route planning application designed to help truck dri
 
 Unlike conventional route planning systems that primarily prioritize distance and travel time, StormRoute incorporates weather forecasts and load-dependent safety restrictions into its route recommendation process.
 
+
 ## Live Application
 
+**Live Demo:** [Launch StormRoute](https://storm-route-sandy.vercel.app)
 
+> The backend is hosted on Render's free tier. The initial route analysis request may take longer due to a cold start.
 
 ## Project Overview
 
