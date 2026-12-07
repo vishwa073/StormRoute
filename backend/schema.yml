@@ -1,0 +1,87 @@
+openapi: 3.0.3
+info:
+  title: StormRoute API
+  version: 1.0.0
+  description: Weather-aware truck routing and journey safety analysis API.
+paths:
+  /api/v1/health/:
+    get:
+      operationId: v1_health_retrieve
+      description: Checks whether the StormRoute API is operational.
+      summary: API Health Check
+      tags:
+      - v1
+      security:
+      - {}
+      responses:
+        '200':
+          description: API is healthy.
+  /api/v1/journeys/analyze/:
+    post:
+      operationId: v1_journeys_analyze_create
+      description: Generates alternative truck routes, evaluates checkpoint weather
+        risks, and recommends the safest available route.
+      summary: Analyze Truck Journey
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JourneyRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/JourneyRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/JourneyRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          description: Journey analysis completed successfully.
+        '400':
+          description: Invalid journey details. Returns VALIDATION_ERROR with field-level
+            details.
+        '502':
+          description: An external service failed.
+        '500':
+          description: An unexpected server error occurred.
+components:
+  schemas:
+    CheckpointIntervalMilesEnum:
+      enum:
+      - 10
+      - 25
+      - 50
+      type: integer
+      description: |-
+        * `10` - 10
+        * `25` - 25
+        * `50` - 50
+    JourneyRequest:
+      type: object
+      properties:
+        origin:
+          type: string
+          maxLength: 255
+        destination:
+          type: string
+          maxLength: 255
+        departure_time:
+          type: string
+          format: date-time
+        load_weight_lb:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        checkpoint_interval_miles:
+          allOf:
+          - $ref: '#/components/schemas/CheckpointIntervalMilesEnum'
+          default: 25
+      required:
+      - departure_time
+      - destination
+      - load_weight_lb
+      - origin
